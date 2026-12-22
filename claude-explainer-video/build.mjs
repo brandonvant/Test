@@ -192,9 +192,9 @@ const html=`<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta nam
 .sleep .eyes{transform:scaleY(.18);transform-origin:100px 97px}
 </style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="${total}" data-width="1920" data-height="1080">
 ${order.map(([n],i)=>{const s=at[n],e=i<order.length-1?at[order[i+1][0]]+.75:total;return `<section class="scene clip" id="${n}" data-start="${s}" data-duration="${(e-s).toFixed(3)}" data-track-index="${i%2}" style="z-index:${i+1};background:${S[n][0]}">${S[n][1]}</section>`}).join('\n')}
-<audio id="a-voice" src="assets/voice.wav" data-start="0" data-duration="${total}" data-track-index="3" data-volume="1"></audio>
-<audio id="a-music" src="assets/music.wav" data-start="0" data-duration="${total}" data-track-index="4" data-volume="0.8"></audio>
-<audio id="a-sfx" src="assets/sfx.wav" data-start="0" data-duration="${total}" data-track-index="5" data-volume="0.7"></audio>
+<audio id="a-voice" src="assets/voice.flac" data-start="0" data-duration="${total}" data-track-index="3" data-volume="1"></audio>
+<audio id="a-music" src="assets/music.flac" data-start="0" data-duration="${total}" data-track-index="4" data-volume="0.8"></audio>
+<audio id="a-sfx" src="assets/sfx.flac" data-start="0" data-duration="${total}" data-track-index="5" data-volume="0.7"></audio>
 </div><script>
 const tl=gsap.timeline({paused:true});
 (function(tl,C,TXT,at,total,fx,ids,W){${film}

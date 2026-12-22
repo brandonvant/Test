@@ -1,5 +1,4 @@
 .hyperframes/
 assets/*.wav
-*.mp4
 work-*/
 .*.hf-transaction-*/

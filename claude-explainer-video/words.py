@@ -1,7 +1,7 @@
 import sherpa_onnx as s,soundfile as sf,json,glob,sys
 P=sys.path[0]+'/'; D=glob.glob(sys.argv[1]+'/*/')[0]
 r=s.OfflineRecognizer.from_nemo_ctc(model=glob.glob(D+'model.int8.onnx')[0],tokens=D+'tokens.txt',num_threads=1)
-a,sr=sf.read(P+'assets/voice.wav',dtype='float32'); C=json.load(open(P+'cues.json'))['c']
+a,sr=sf.read(P+'assets/voice.flac',dtype='float32'); C=json.load(open(P+'cues.json'))['c']
 T=dict(l.rstrip('\n').split('\t')[:2] for l in open(P+'script.tsv')); A={}
 for k,c in C.items():
     st=r.create_stream(); st.accept_waveform(sr,a[int(c['s']*sr):int((c['s']+c['d'])*sr)]); r.decode_stream(st); R=st.result

@@ -21,7 +21,7 @@ for i,txt,gap in rows:
     cues[i]=dict(s=round(t,3),d=round(len(a)/SR,3),p=ph); clips.append((t,a)); t+=len(a)/SR+float(gap)
 D=round(t,2); N=int(D*SR); vo=np.zeros(N)
 for s,a in clips: n=int(s*SR); vo[n:n+len(a)]+=a
-sf.write(P+'/assets/voice.wav',np.clip(vo,-.98,.98),SR)
+sf.write(P+'/assets/voice.flac',np.clip(vo,-.98,.98),SR)
 json.dump(dict(total=D,c=cues),open(P+'/cues.json','w'))
 # music: soft mallet pattern over warm pads, 96 bpm
 m=np.zeros(N+SR*4); beat=60/96
@@ -44,7 +44,7 @@ while bar*4*beat<D:
 m=m[:N]
 env=np.convolve(np.abs(vo)[::480],np.ones(40)/40,'same'); duck=1-.5*np.clip(env/.03,0,1); m*=np.interp(np.arange(N),np.arange(len(duck))*480,duck)
 f=int(1.8*SR); m[-f:]*=np.linspace(1,0,f); m[:SR]*=np.linspace(0,1,SR)
-sf.write(P+'/assets/music.wav',m*.62,SR)
+sf.write(P+'/assets/music.flac',m*.62,SR)
 # effects, placed by sfx.json (written by build.mjs)
 try: S=json.load(open(P+'/sfx.json'))
 except FileNotFoundError: S=[]
@@ -59,4 +59,4 @@ for s,k in S:
     if k=='thud': add(b,s,tone(150,55,.3,.28,14))
     if k=='down': add(b,s,tone(520,130,.7,.1,4))
     if k=='ding': add(b,s,tone(1046,1046,.8,.07,6)); add(b,s+.09,tone(1568,1568,.8,.06,6))
-sf.write(P+'/assets/sfx.wav',b[:N],SR); print(D)
+sf.write(P+'/assets/sfx.flac',b[:N],SR); print(D)
