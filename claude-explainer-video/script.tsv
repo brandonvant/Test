@@ -1,0 +1,29 @@
+1a	You open Claude Code, and it asks you: local, or cloud?	0.35
+1b	It's the same Claude either way. So what's actually different?	0.7
+2a	Start with the brain. Claude's thinking happens on big remote servers, not on your PC.	0.35
+2b	The terminal, the desktop app, your code editor, the website, your phone, even Slack. Those are all just different doors to the same Claude.	0.35
+2c	And connectors let it reach into other apps, like Gmail, Notion, or Google Drive.	0.7
+3a	But to build things, a brain needs hands. Claude needs a computer where it can open files, run commands, and test its work.	0.4
+3b	So local versus cloud is really just one question. Whose computer is it?	0.8
+4a	Local means it's yours. Claude works right on your PC, in your real folders, with the tools you already have installed.	0.4
+4b	You see every change right away. But if your PC goes to sleep, Claude's work stops too.	0.8
+5a	Cloud means it's borrowed. Claude gets its own computer in a data center.	0.4
+5b	So you can close your laptop, go get lunch, and check in from your phone. It just keeps working.	0.8
+6a	That borrowed computer is called a virtual machine.	0.3
+6b	Picture one giant computer, sliced into lots of smaller ones. Each slice acts like a full computer, with its own files, and walls around it.	0.5
+6c	Why bother? Three reasons.	0.25
+6d	It's safe. If something breaks, it breaks in there, not on your PC.	0.3
+6e	It's clean. Every new session starts fresh.	0.3
+6f	And you can run a bunch at once, without slowing your PC down.	0.5
+6g	The catch? It's temporary. Leave it idle for a while, and that machine can get wiped.	0.8
+7a	And that's why GitHub shows up. A brand new cloud computer is empty. It can't see the files sitting on your PC.	0.4
+7b	So it needs somewhere to grab your project from. GitHub is an online home for your project. Your project folder, plus its full history, is called a repo.	0.6
+7c	Here's the loop. One. The cloud computer clones your repo. That just means it downloads a copy.	0.35
+7d	Two. Claude makes changes on a branch, which is like a separate draft.	0.35
+7e	Three. It pushes that draft back up to GitHub.	0.35
+7f	Four. You review it, and if you like it, you merge it in.	0.4
+7g	Now the machine can disappear, and your work is still safe.	0.5
+7h	Working locally? Then GitHub is optional, because your files are already right there.	0.8
+8a	So which one do you pick? Go local when you want to be hands on, or you need stuff that only lives on your PC.	0.35
+8b	Go cloud when you want to hand off a task and walk away.	0.6
+8c	Same brain. Different computer. And GitHub is the bridge between them.	2.4
